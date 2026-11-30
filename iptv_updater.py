@@ -1139,7 +1139,13 @@ async def main():
             print("#" * 65)
             print(" Add it to your player once, it will pick up new versions automatically.\n")
         else:
-            print(f"[!] Gist sync failed: {url_or_err}")
+            hint = ""
+            if "403" in str(url_or_err) or "401" in str(url_or_err):
+                hint = (
+                    " Подсказка: GIST_TOKEN/GITHUB_TOKEN не имеет прав на запись в Gists — "
+                    "нужен classic PAT со scope `gist` (секреты репозитория: GIST_TOKEN, GITHUB_TOKEN, GIST_ID)."
+                )
+            print(f"[!] Gist sync failed: {url_or_err}{hint}")
             write_summary_json(len(final_channels), len(working_channels))
             sys.exit(1)
     else:
