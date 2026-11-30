@@ -154,11 +154,6 @@ class GistSync:
                     err_str = f"HTTP Error {e.code}"
 
                 last_error = err_str
-                if e.code in (401, 403):
-                    last_error += (
-                        " — проверьте GIST_TOKEN: нужен classic PAT со scope `gist`, "
-                        "токен мог истечь или не иметь доступа к Gists."
-                    )
 
                 # Retry on 5xx errors
                 if e.code >= 500 and attempt < len(retry_delays):
